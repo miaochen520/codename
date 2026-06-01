@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>行动代号 · 大屏版</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <button type="button" class="turn-timer" id="turn-timer" title="点击开始 40 秒倒计时" aria-label="40 秒回合倒计时，点击开始">
+    <span class="turn-timer-label">回合</span>
+    <span class="turn-timer-value" id="turn-timer-value">40</span>
+  </button>
+
+  <header class="header">
+    <h1 class="title">行动<span>代号</span></h1>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-dot red"></span>
+        <span>红队剩余 <span class="stat-count" id="count-red">9</span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-dot blue"></span>
+        <span>蓝队剩余 <span class="stat-count" id="count-blue">8</span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-dot neutral"></span>
+        <span>中立 <span class="stat-count" id="count-neutral">7</span></span>
+      </div>
+    </div>
+
+    <p class="first-team" id="first-team">先手：红队（9 词）</p>
+
+    <div class="controls">
+      <button type="button" class="btn btn-primary" id="btn-new-game">新一局</button>
+      <button type="button" class="btn btn-secondary" id="btn-toggle-key">密钥预览（房主）</button>
+      <button type="button" class="btn btn-secondary" id="btn-show-key-overlay">密钥卡</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="board" id="board" role="grid" aria-label="词语棋盘"></div>
+  </main>
+
+  <footer class="footer">
+    大屏模式：点击词语翻开颜色 · 房主可用「密钥预览」或「密钥卡」查看答案 · 快捷键 N 新局 / K 切换预览 / Esc 关闭
+  </footer>
+
+  <!-- 队长密钥卡（色块，无文字，避免剧透给观众） -->
+  <div class="key-overlay" id="key-overlay" aria-hidden="true">
+    <h2>队长密钥卡</h2>
+    <div class="key-grid" id="key-grid"></div>
+    <p class="key-hint">色块位置与棋盘一致 · 仅房主查看后请关闭</p>
+    <button type="button" class="btn btn-primary key-close" id="btn-close-key-overlay">关闭</button>
+  </div>
+
+  <!-- 胜负 / 刺客弹窗 -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modal-box">
+      <h2 id="modal-title">提示</h2>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="btn-modal-close">继续</button>
+        <button type="button" class="btn btn-primary" id="btn-modal-new-game">新一局</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
